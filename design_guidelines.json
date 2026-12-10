@@ -1,0 +1,114 @@
+{
+  "name": "Seven.net",
+  "description": "ISP fiber optic gaming & lifestyle portal and operational management dashboard; desktop & mobile web, Bahasa Indonesia.",
+  "build_now": "Build an original continuous 3D tropical-coastal neon landing experience with sunset lighting, game-inspired HUD glass panels, and the full compact /admin operational console.",
+  "tokens": {
+    "colors": {
+      "primary": "#FF2E93",
+      "on-primary": "#ffffff",
+      "primary-container": "#2A0D35",
+      "on-primary-container": "#FFBBE0",
+      "background": "#0B0420",
+      "surface": "#12072B",
+      "surface-container": "#1A0B3B",
+      "on-surface": "#F6F2FF",
+      "on-surface-variant": "#C9B8E8",
+      "outline": "#7858A6",
+      "outline-variant": "#341E5C",
+      "error": "#FF4466",
+      "on-error": "#ffffff",
+      "error-container": "#3D0616",
+      "on-error-container": "#FFA8B6",
+      "success-container": "#033830",
+      "on-success-container": "#00E5D4",
+      "warning-container": "#3D2B03",
+      "on-warning-container": "#FFC857",
+      "info-container": "#07204A",
+      "on-info-container": "#4DA1FF",
+      "chart-1": "#FF2E93",
+      "chart-2": "#00E5D4",
+      "chart-3": "#FF6B35",
+      "chart-4": "#0B55DB"
+    },
+    "typography": {
+      "headline-lg": {"fontFamily": "Orbitron", "fontSize": "24px", "fontWeight": 700, "lineHeight": 1.25},
+      "headline-md": {"fontFamily": "Orbitron", "fontSize": "18px", "fontWeight": 600, "lineHeight": 1.35},
+      "body-md": {"fontFamily": "Inter", "fontSize": "14px", "fontWeight": 400, "lineHeight": 1.5},
+      "label-lg": {"fontFamily": "Inter", "fontSize": "14px", "fontWeight": 600, "lineHeight": 1.4},
+      "label-md": {"fontFamily": "Inter", "fontSize": "12px", "fontWeight": 500, "lineHeight": 1.4},
+      "number-lg": {"fontFamily": "Orbitron", "fontSize": "28px", "fontWeight": 700, "lineHeight": 1.2, "fontFeature": "tnum"},
+      "body-lg": {"fontFamily": "Inter", "fontSize": "16px", "fontWeight": 400, "lineHeight": 1.6},
+      "display-lg": {"fontFamily": "Orbitron", "fontSize": "44px", "fontWeight": 800, "lineHeight": 1.1}
+    },
+    "rounded": {"sm": "4px", "md": "8px", "lg": "12px", "full": "9999px"},
+    "spacing": {"base": "4px", "sm": "8px", "md": "16px", "lg": "24px", "xl": "32px", "control": "38px", "row": "46px", "content-max": "1280px"},
+    "components": {
+      "button-primary": {"backgroundColor": "#FF2E93", "textColor": "#ffffff", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "button-secondary": {"backgroundColor": "#1A0B3B", "textColor": "#F6F2FF", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "input": {"backgroundColor": "#12072B", "textColor": "#F6F2FF", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "nav-item-active": {"backgroundColor": "#2A0D35", "textColor": "#00E5D4", "rounded": "{rounded.md}"},
+      "table-header": {"backgroundColor": "#1A0B3B", "textColor": "#C9B8E8", "height": "40px"},
+      "table-row": {"backgroundColor": "#12072B", "textColor": "#F6F2FF", "height": "{spacing.row}"},
+      "badge-status": {"backgroundColor": "{colors.success-container}", "textColor": "{colors.on-success-container}", "rounded": "{rounded.full}"}
+    }
+  },
+  "guidelines": {
+    "overview": [
+      "Category: telecommunications and internet infrastructure; sub-category: retail & enterprise fiber optic ISP (PT ELESDELA WAHYU CYBERTECH).",
+      "Users and usage: prospective subscribers seeking fast fiber internet, gamers/streamers, business clients checking regional coverage; NOC/admin ops managing leads, packages, coverage grids and network telemetry.",
+      "What suits it: an original tropical-neon coastal city atmosphere with sunset gradients, cinematic lighting, dark-glass HUD panels, live telemetry, and an ergonomic high-density admin dashboard; do not use franchise logos, characters, maps, or copied UI.",
+      "Concept: Tropical Neon High-Speed Fiber Grid: Vice coastal sunset shifting into neon metropolis cyber-night. Brand moment: game-load sequence with network ping test and glowing logo chip 'SEVEN.NET'.",
+      "User choices: Tropical neon palette (#8B2FC9, #FF2E93, #FF6B35, #FFC857, #0B0420, #00E5D4, #0B55DB); Orbitron + Inter typography; Bahasa Indonesia; 3D camera scroll; HUD elements and compact /admin panel.",
+      "This design is deliberate: its fonts, colours, flat surfaces, spacing and calm motion take precedence over generic visual defaults."
+    ],
+    "colors": [
+      "Gradient spectrum: sunset purple #8B2FC9 through neon magenta #FF2E93 and sunset orange #FF6B35 to golden yellow #FFC857; dark cyber-violet canvas #0B0420 and deep plum cards #12072B.",
+      "Primary magenta #FF2E93 drives lead conversions and active tabs; electric turquoise #00E5D4 signals live gigabit link states; cobalt #0B55DB accentuates NMS badges and tech specs.",
+      "Statuses: Aktif / Online FTTH maps to success (#00E5D4 on #033830), Segera Hadir / On Progress maps to warning (#FFC857 on #3D2B03), Gangguan / Maintenance maps to error (#FF4466 on #3D0616), Simulasi maps to info (#4DA1FF on #07204A)."
+    ],
+    "typography": [
+      "Orbitron (Google Fonts) for display titles, numbers and HUD tags: crisp tech posture and gaming edge. Inter for interface copy, specs, tables and form fields for optimal readability.",
+      "Labels 12px in on-surface-variant (#C9B8E8). Currency in Rupiah (Rp X.000/bln) and throughput in Mbps/Gbps using tabular numerals, right-aligned in data tables; serials and coverage codes left-aligned."
+    ],
+    "layout": [
+      "Navigation: floating blurred glass top HUD with glowing 'SEVEN.NET' emblem, quick section anchors, ambient audio mute, day/sunset/night mode toggle, 'Akses NMS' outline button, and 'Mulai Misi' CTA.",
+      "Landing page: sections float as glass HUD cards (backdrop-filter blur 16px, 1px border gradient #FF2E93 to #FF6B35, 12px rounded) stacked over Three.js canvas; max-width 1280px with 24px gutters.",
+      "Admin layout: fixed compact dark sidebar (Packages, Coverage, Testimonials, Leads, Waitlist, Audit Logs, Settings) with dense 44px data tables, filter toolbars and instant modal editors.",
+      "Breakpoints: desktop 1024px+ with interactive 3D camera & particle trails; tablet 768-1023px; mobile <768px with stacked cards, touch-optimized swipeable packages, sticky bottom WhatsApp/Order CTA."
+    ],
+    "elevation_and_depth": [
+      "Dark glassmorphism: background rgba(18, 7, 43, 0.78), border 1px solid rgba(255, 46, 147, 0.25), glow shadow 0 8px 32px rgba(11, 4, 32, 0.6) with subtle inset neon hairline."
+    ],
+    "shapes": [
+      "8px radius on form inputs, action buttons and spec chips; 12px on glass cards and modals; 9999px pill badges for network status and speed meters."
+    ],
+    "components": [
+      "States: hover illuminates border glow to #FF2E93, active gives 1px scale-down feedback, disabled lowers opacity to 40%.",
+      "Names and package titles wrap cleanly; latency metrics (e.g., '1ms Latency', 'Up to 500 Mbps') remain single line with high-contrast colored indicators.",
+      "Tables: admin grid displays right-aligned currency and subscribers, active status pills, search filter and quick action icon buttons (Edit, Toggle, Delete).",
+      "Status pills: auto-width with glowing 6px status dot (green pulse for active fiber nodes, amber for pre-registration).",
+      "Signature: 1. In-game HUD Network Telemetry Widget (floating bottom-left with live ping simulation, download/upload gauge, backbone health). 2. Holographic Vehicle Showroom Package Card (3D tilt, speed visualizer bar, 'Paling Populer' neon tag). 3. Minimap Coverage Drilldown (interactive East Java & Central Sulawesi nodes with real-time address checker)."
+    ],
+    "dos_and_donts": [
+      "Do: maintain high contrast (white & light lavender on dark plum surfaces); keep 3D background performant (graceful WebGL fallback); provide instant WhatsApp pre-fill on package selection; show clear Rupiah pricing without hidden fees.",
+      "Don't: use flat boring white cards; don't break responsive flow on mobile; don't auto-play sound without user consent; don't overload screen with aggressive unreadable glitch effects."
+    ]
+  },
+  "screens": [
+    "In build order; screen 1 is the landing experience and operational entry point.",
+    "1. `/` Beranda Landing & Interactive Experience: Visitors & clients; answers 'Apa paket fiber tercepat di daerah saya dan cara daftarnya?'; Game loader, 3D Hero, Holographic Paket showroom, Minimap Coverage checker, Tentang billboard, Testimoni in-game phone feed, Kontak hotline misi, Footer; main action 'Mulai Misi: Daftar Sekarang'.",
+    "2. `/admin` Dashboard & Overview: NOC & Sales admin; answers 'Berapa leads masuk hari ini dan status node jaringan?'; Realtime KPI cards (Total Leads, Active Coverage Nodes, Pending Waitlist, Bandwidth Load), lead conversion charts, recent inquiry queue; main action 'Export Leads CSV'.",
+    "3. `/admin/packages` Paket & Pricing Manager: Product manager; answers 'Paket mana yang aktif dan berapa harga promonya?'; Filterable table of Rumahan & Bisnis plans, speed limits, monthly pricing, feature tags, and inline CRUD modal; main action 'Tambah Paket Baru'.",
+    "4. `/admin/coverage` Wilayah & FTTH Node Manager: Network engineering ops; answers 'Daerah mana yang sudah aktif FTTH dan waiting list terbanyak?'; Drill-down tree (Jawa Timur & Sulawesi Tengah), regency/district list, status toggle (Aktif/FTTH/Segera Hadir), waitlist lead counter; main action 'Tambah Titik Coverage'.",
+    "5. `/admin/leads` Inquiries & Waitlist CRM: Customer service; answers 'Siapa calon pelanggan yang belum dihubungi sales?'; Leads table with WhatsApp direct action button, status pipeline (Baru, Dihubungi, Jadwal Survei, Terpasang), location coordinates, package interest; main action 'Proses Survei'.",
+    "6. `/admin/settings` Network Status & Site Settings: System admin; answers 'Apakah ada pengumuman maintenance atau perubahan telemetry?'; System status toggle (Backbone, Interkoneksi, Fiber link), company legal info (PT ELESDELA WAHYU CYBERTECH), promo banner editor; main action 'Simpan Konfigurasi'."
+  ],
+  "first_run": [
+    "Demo data: 6 internet packages (Gamer Pro 300 Mbps Rp 450.000, Home Stream 100 Mbps Rp 275.000, Ultra Bisnis 1 Gbps Rp 1.850.000, etc.), 8 coverage hubs across Jawa Timur (Surabaya, Malang, Sidoarjo, Gresik, Pasuruan) and Sulawesi Tengah (Palu, Donggala, Luwuk), 12 realistic lead records with status and WhatsApp contact, 6 authentic customer testimonials with gamer avatars.",
+    "The sign-in page displays an original coastal-neon scene with the 'SEVEN.NET' wordmark and no demo credentials."
+  ],
+  "customer_pages": [
+    "Customer journey: Visitors select speed tier (Rumahan or Bisnis), test their address via Coverage drill-down, and trigger instant WhatsApp/Form registration pre-filled with chosen package.",
+    "Trust elements: Registered ISP legal PT ELESDELA WAHYU CYBERTECH, direct 24/7 technical hotline, SLA 99.8% guarantee badge, and interactive ping simulator."
+  ]
+}

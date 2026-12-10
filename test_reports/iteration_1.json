@@ -1,0 +1,52 @@
+{
+  "summary": "First full run. Backend: 38 pytest cases (public API, leads/waiting-list validation, encryption, honeypot, rate limit, Clerk bearer auth, RBAC owner/admin/cs/pending, CRUD integrity 409/422, audit log, CSV export, role mgmt incl. last-owner 409) -> 36 passed, 2 failed (spoofable XFF rate-limit bypass, whitespace coverage query). Frontend (Playwright, desktop 1920 + mobile 390): loading screen, Mulai, hero/HUD Simulasi, navbar scroll, package toggle/cards/detail/subscribe preselect, coverage drill-down + check + waitlist dialog submit, contact form submit with Turnstile test widget (success message), TOD buttons, photo mode, network HUD, testimonials, footer legal pages, mobile nav. Admin UI: signed-out /admin -> /sign-in; sign-in via Clerk ticket for owner (9 nav items, dashboard stats, every page loads without error) and cs (only dashboard/leads/waiting-list nav, no export/assign/delete; status+notes save with toast). Found 1 functional bug (Enterprise subscribe does not preselect service), 2 backend issues, 2 mobile layout issues.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/public/leads, /api/public/waiting-list (core.client_ip)", "issue": "IP rate limit can be bypassed: client_ip() takes the FIRST X-Forwarded-For entry, which the client controls. 6 requests with a different spoofed 'X-Forwarded-For: 10.9.8.N' all return 200 (should be 429). The ip_hash stored on leads/audit is also attacker-controlled. Fix: use the entry appended by the trusted ingress (right-most / right-most minus N trusted hops) instead of [0]. Same issue in clerk_auth._client_ip.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/public/coverage/check?q=%20%20%20", "issue": "Whitespace-only q passes min_length=2, clean() strips it to '' and regex '' matches all -> returns verdict 'tersedia' with every province/regency/district. Validate clean(q) length >= 2 (return 422) or strip before validation."},
+      {"endpoint": "GET /api/admin/export/leads.csv", "issue": "No CSV/formula-injection escaping: user-submitted name/message/address starting with = + - @ are written raw and execute in Excel. Prefix such cells with a single quote."},
+      {"endpoint": "PATCH /api/admin/leads/{id} assigned_to", "issue": "Assignee lookup in db.admins does not filter by IN_ENV / is_active, so an inactive admin or one from the other env can be assigned."},
+      {"endpoint": "POST /api/public/leads (rate limit)", "issue": "Flaky once: in the first full run the same-IP 6th request returned 200 instead of 429 (1 of 3 runs); passed in 2 reruns. Possibly the ingress sometimes sends a different first XFF hop. Related to the XFF issue above."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Packages -> ContactForm (Enterprise)", "issue": "Clicking Enterprise card then 'Langganan Sekarang' scrolls to #kontak but contact-service-select stays empty ''. Packages.subscribe sets 'bisnis|Enterprise' but ContactForm filters Enterprise out of the bisnis optgroup and only offers 'enterprise|'. Map Enterprise (or price_idr null) to 'enterprise|' in subscribe().", "selector": "[data-testid='package-subscribe-button'] / [data-testid='contact-service-select']", "priority": "MEDIUM"},
+      {"component": "ContactForm preselect", "issue": "useEffect only runs when selectedService changes, so after a successful submit (form reset) picking the same package again won't preselect it.", "selector": "[data-testid='contact-service-select']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mobile 390px - all sections", "issues": ["The fixed bottom controls (TOD bar, Status Jaringan, photo and audio buttons, about 90px tall) cover page content: the hero 'Lihat Paket' CTA is half hidden, and in Kontak the Turnstile/submit area sits under the bar. Add bottom padding or safe area to sections, or collapse the controls on mobile.", "Horizontal overflow: document scrollWidth is 409px on a 390px viewport. Cause: the Coverage section grid (coverage-map, coverage-drilldown, coverage-checker reach right=409). Add min-w-0 or overflow-hidden to the grid children."]},
+      {"screen": "Packages desktop", "issues": ["The 'PALING POPULER' badge crowds the 'STANDARD' name in the card header with no gap. Business Pro wraps onto 2 lines, so its card content is misaligned with the others.", "Showroom: on first view the Standard vehicle was sometimes not rendered on the platform (empty ring with only a glow); it showed after switching mode."]},
+      {"screen": "Hero", "issues": ["The 'MISI #01 · JALAN PANTAI · SUNSET' label stays 'SUNSET' when Malam/Siang mode is chosen."]},
+      {"screen": "Admin sidebar", "issues": ["Long emails in admin-role run past the sidebar edge. Truncate or wrap them."]},
+      {"screen": "Legal pages", "issues": ["'Kembali' from /syarat-ketentuan goes back to / and replays the full loading screen. Consider skipping it within the same session."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_public_api.py", "/app/backend/tests/test_admin_api.py", "/app/backend/tests/conftest.py", "/app/backend/tests/clerk_helpers.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix client_ip() so a spoofed X-Forwarded-For cannot bypass the IP rate limit (use the trusted right-most hop)",
+    "Fix Enterprise 'Langganan Sekarang' preselect (map to 'enterprise|')",
+    "Reject whitespace-only coverage check queries (422)",
+    "Mobile: stop the fixed bottom HUD controls covering content, and fix the Coverage grid horizontal overflow (409px > 390px)",
+    "Escape CSV formula injection in the leads export",
+    "Minor polish: popular badge spacing, hero time-of-day label, admin sidebar email overflow"
+  ],
+  "critical_code_review_comments": [
+    "core.client_ip / clerk_auth._client_ip trust the first XFF hop (spoofable)",
+    "coverage_check runs up to 5+5 sequential find_one calls per request (N+1). OK at the current data size but worth batching",
+    "CSV export loads up to 10000 docs into memory and decrypts them synchronously. OK for now, use a streaming generator later",
+    "patch_lead assigned_to validation ignores IN_ENV and is_active",
+    "current_member: /api/admin/me does not check is_active (require_role does), so a deactivated user still gets a role from /me. Minor",
+    "Honeypot early-return skips rate limiting. This is acceptable, but bots get a free 200 and the attempt is not logged"
+  ],
+  "updated_files": ["/app/backend/tests/conftest.py", "/app/backend/tests/clerk_helpers.py", "/app/backend/tests/test_public_api.py", "/app/backend/tests/test_admin_api.py"],
+  "success_rate": {"backend": "95% (36/38)", "frontend": "90% (all core flows pass; 1 functional bug, mobile layout issues)"},
+  "test_credentials": "Clerk test users created via Backend API (kept in Clerk for reuse): owner+clerk_test@example.com, admin+clerk_test@example.com, cs+clerk_test@example.com, pending+clerk_test@example.com. Their Mongo admins rows were removed after testing; conftest re-creates them with roles. UI sign-in via clerk_helpers.sign_in_ticket(uid) -> /sign-in?__clerk_ticket=...",
+  "seed_data_creation": "None kept. Test leads, waiting_list rows, packages, provinces, regencies, districts, testimonials, admins rows and rate_limits were deleted. The loading_tips setting was restored to its original value. Audit log entries from test actions remain because the log is append-only. The existing lead 'TEST_Budi' (not created by me) was left untouched.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend/tests && python -m pytest . -n 0 -q (use -n 0: the tests share the rate_limits collection). conftest creates or reuses the Clerk test users, upserts their admins rows with roles and deletes those rows at teardown. The TokenSource refreshes the 60s Clerk JWTs. Turnstile test secret accepts any token. Rate-limit tests clear rate_limits. For UI admin login, generate a sign-in ticket (clerk_helpers.sign_in_ticket) after upserting the admins row, then open /sign-in?__clerk_ticket=<token>."
+}

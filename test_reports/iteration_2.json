@@ -1,0 +1,39 @@
+{
+  "summary": "Iteration 2: tested the company profile page and logo upload. Backend: new test file test_company_assets.py with 31 cases. 30 pass and 1 fails (a brand_name of only spaces is accepted). Passing cases: uploads of real PNG/JPEG/WEBP work for admin and owner. SVG, HTML, text and empty files renamed to .png get 415. 2MB+1 gets 413, while exactly 2MB is accepted. cs and pending get 403, no token gets 401. The audit 'upload' row is written. The public asset endpoint returns the same bytes with the correct content-type, and an unknown id gets 404. PUT company saves and shows in both public and admin settings. A logo_url of javascript:, an external URL, path traversal, a bad uuid or an int gets 422. Empty brand/legal, an address over 300 chars and a null brand get 422. Extra keys are dropped and HTML is cleaned. cs and pending get 403 on GET settings and PUT company. UI (Playwright, 1920px): owner sees admin-nav-company; cs sees only dashboard/leads/waiting-list, and opening /admin/company directly redirects to /admin. The upload button opens the file chooser, the upload toast appears, and company-logo-preview shows the uploaded image. Save shows a toast. After reload, the loading screen, navbar and footer brand-logo all show the uploaded image (naturalWidth 120). footer-copyright showed 'PT TEST_LegalUI, TEST_BrandUI' and footer-address showed the test address. Remove switched back to the built-in SVG, and the landing page had 0 img logos after saving. The landing 3D world loads after loading-start-button with no page errors. The only console errors are 400s from challenges.cloudflare.com (Turnstile hostname not whitelisted, expected).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PUT /api/admin/settings/company", "issue": "A brand_name/legal_name/address of only spaces ('   ') passes the length check (1-300) before clean() strips it, so an empty string is saved (200). Validate len(clean(v[k])) >= 1 after cleaning. The frontend falls back to 'Seven.net', so the visible impact is small."},
+      {"endpoint": "PUT /api/admin/settings/company", "issue": "logo_url is only checked by regex. It does not check that the asset id exists in db.assets, so a well-formed but unknown uuid is saved and the logo image breaks."},
+      {"endpoint": "POST /api/admin/assets", "issue": "Assets that are replaced or removed are never deleted, so every upload stays in Mongo (up to 2MB each). Consider deleting assets that no setting references, or deduplicating by sha256."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ContactForm consent text", "issue": "The legal entity name 'PT Elesdela Wahyu Sejati Tujuh' is hardcoded in the consent checkbox label (ContactForm.jsx:77). It does not follow company.legal_name, so the legal consent text goes stale if the company name is changed in admin.", "selector": "ContactForm.jsx line 77", "priority": "MEDIUM"},
+      {"component": "Admin sidebar logo", "issue": "After saving a new logo, the admin sidebar Logo keeps the old or built-in logo until a full reload. useCompany reads the cached settings once, and getPublicSettings(true) does not notify components that are already mounted.", "selector": "AdminApp sidebar [data-testid=brand-logo]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Landing", "issues": ["Brand text is still hardcoded in some places: 'Tentang Seven.net' (About title and footer link), the Contact card 'Seven.net', the loading tagline 'DENGAN SEVEN.NET' and document titles. These are optional to change if brand_name is meant to be the single source of truth.", "The 3D street from the request (cables on poles, billboard placement, rounded cars) looked visually OK at 1920px in sunset and night scrolls. This was not verified pixel by pixel."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_company_assets.py", "/app/test_reports/pytest/pytest_results_iter2.xml"],
+  "action_items": [
+    "Reject whitespace-only brand_name/legal_name/address in PUT /settings/company (validate after clean())",
+    "Use company.legal_name in the ContactForm consent text instead of the hardcoded PT name",
+    "Optional: check that the logo asset id exists; refresh the admin sidebar logo after save; delete unreferenced assets"
+  ],
+  "critical_code_review_comments": [
+    "put_setting company: length validation runs before clean(), so whitespace-only values are saved as ''",
+    "Asset serving uses an immutable 1-day cache. This is fine because ids are new on each upload",
+    "upload_asset sniffs magic bytes (good) and ignores the client content-type and filename (good). It does not check image dimensions, which is acceptable"
+  ],
+  "updated_files": ["/app/backend/tests/test_company_assets.py"],
+  "success_rate": {"backend": "97% (30/31)", "frontend": "100% of requested flows passed (2 minor UI issues)"},
+  "test_credentials": "Clerk test users owner/admin/cs/pending+clerk_test@example.com (kept in Clerk). Mongo admins rows removed after the run.",
+  "seed_data_creation": "None kept. The company setting was restored to its original values (brand Seven.net, the original legal_name and address, logo_url null, logo_chip true, is_placeholder true). All test assets were deleted (assets collection is now 0). The 23 audit_logs rows written by the test users were deleted (audit_logs is now 0, as it was before). The test admins rows were deleted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend/tests && python -m pytest test_company_assets.py -n 0. The module fixtures restore the company setting and delete the assets they create. For UI sign-in, upsert the admins row and then open /sign-in?__clerk_ticket=<clerk_helpers.sign_in_ticket(uid)>. Upload in the UI via page.expect_file_chooser + set_files with a buffer. Cloudflare challenge 400s in the console are expected in preview."
+}

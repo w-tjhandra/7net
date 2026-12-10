@@ -3,6 +3,7 @@ import hashlib
 import io
 import re
 import json
+from urllib.parse import urlparse
 from datetime import timedelta
 from typing import Any, Literal, Optional
 
@@ -201,6 +202,14 @@ async def put_setting(key: str, body: SettingIn, request: Request, m=Depends(req
         raise HTTPException(404, "Tidak ditemukan")
     if len(json.dumps(body.value)) > 30000:
         raise HTTPException(422, "Nilai terlalu besar")
+    if key == "nms_url":
+        if body.value is not None and not isinstance(body.value, str):
+            raise HTTPException(422, "URL NMS tidak valid")
+        if body.value:
+            parsed = urlparse(body.value)
+            if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+                raise HTTPException(422, "URL NMS harus menggunakan HTTPS")
+            body.value = body.value.strip()
     if key == "company":
         v = body.value if isinstance(body.value, dict) else {}
         logo = v.get("logo_url")

@@ -18,7 +18,7 @@ const Field = ({ id, label, children }) => (
 
 export const ContactForm = () => {
   const { packages, selected, settings } = useSite();
-  const legalName = settings?.company?.legal_name || "PT Elesdela Wahyu Sejati Tujuh";
+  const legalName = settings?.company?.legal_name || "PT ELESDELA WAHYU CYBERTECH";
   const [f, setF] = useState(EMPTY);
   const [token, setToken] = useState(null);
   const [tsKey, setTsKey] = useState(0);
@@ -55,7 +55,7 @@ export const ContactForm = () => {
   return (
     <form onSubmit={submit} className="hud-panel p-6 sm:p-8 space-y-4" data-testid="contact-form" noValidate={false}>
       <span className="hud-corner tl" /><span className="hud-corner br" />
-      <p className="font-hud text-[11px] text-[#00E5D4]">BRIEFING · KONTAK MISI</p>
+      <p className="font-hud text-[11px] text-[#00E5D4]">DISPATCH REQUEST · KONTAK</p>
       <input className="hidden" tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} aria-hidden="true" name="website" />
       <div className="grid sm:grid-cols-2 gap-4">
         <Field id="c-name" label="NAMA LENGKAP"><input id="c-name" required minLength={2} maxLength={100} className={field} value={f.name} onChange={set("name")} data-testid="contact-name-input" /></Field>

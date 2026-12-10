@@ -13,7 +13,7 @@ export const WorldControls = () => {
         <div className="hud-panel flex p-1" role="group" aria-label="Waktu di kota">
           {MODES.map(([k, label]) => (
             <button key={k} type="button" onClick={() => setTodMode(k)} aria-pressed={todMode === k}
-              className={`px-2.5 py-1.5 rounded-md font-hud text-[10px] transition-colors ${todMode === k ? "bg-[#0B55DB] text-white" : "text-[#C9B8E8] hover:text-white"}`}
+              className={`px-2.5 py-1.5 rounded-md font-menu text-sm transition-colors ${todMode === k ? "bg-[#0B55DB] text-white" : "text-[#C9B8E8] hover:text-white"}`}
               data-testid={`tod-${k}-button`}>{label.toUpperCase()}</button>
           ))}
         </div>
@@ -25,7 +25,7 @@ export const WorldControls = () => {
         </div>
       </div>
       {photo && (
-        <button type="button" onClick={() => setPhoto(false)} className="fixed top-4 right-4 z-[60] hud-panel px-4 py-2 font-hud text-xs text-white inline-flex items-center gap-2" data-testid="photo-mode-exit-button">
+        <button type="button" onClick={() => setPhoto(false)} className="fixed top-4 right-4 z-[60] hud-panel px-4 py-2 font-menu text-base text-white inline-flex items-center gap-2" data-testid="photo-mode-exit-button">
           <X className="h-4 w-4" /> KELUAR MODE FOTO
         </button>
       )}

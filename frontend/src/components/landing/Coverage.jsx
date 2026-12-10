@@ -19,7 +19,7 @@ const Drill = ({ provinces, path, setPath }) => {
   const level = reg ? "Kecamatan" : prov ? "Kota/Kabupaten" : "Provinsi";
   return (
     <div className="hud-panel p-5" data-testid="coverage-drilldown">
-      <nav className="flex flex-wrap items-center gap-1 text-xs font-hud text-[#C9B8E8] mb-4" aria-label="Breadcrumb wilayah">
+      <nav className="flex flex-wrap items-center gap-1 text-sm font-menu text-[#C9B8E8] mb-4" aria-label="Breadcrumb wilayah">
         <button type="button" onClick={() => setPath([])} className="hover:text-white" data-testid="coverage-crumb-root">INDONESIA</button>
         {path.map((p, i) => (
           <span key={p} className="inline-flex items-center gap-1"><ChevronRight className="h-3 w-3" />
@@ -90,7 +90,7 @@ export const Coverage = () => {
   const [wait, setWait] = useState(null);
   return (
     <section id="coverage" className="relative min-h-screen px-5 sm:px-10 lg:px-16 pt-24 pb-36 lg:pb-24" aria-labelledby="coverage-title">
-      <SectionTitle id="coverage-title" kicker="MINIMAP · AREA LAYANAN" title="Coverage" sub="Jawa Timur sudah nyala. Sulawesi Tengah lagi loading, segera hadir." />
+      <SectionTitle id="coverage-title" kicker="PETA SINYAL · JELAJAHI WILAYAH" title="Jangkauan Jaringan" sub="Lihat wilayah yang sudah terhubung dan area yang akan segera menyusul." />
       <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 [&>*]:min-w-0">
         <CoverageMap provinces={coverage} focus={path[0] || null} onPick={(n) => setPath(n ? [n] : [])} />
         <div className="space-y-6 min-w-0">
