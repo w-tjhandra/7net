@@ -1,6 +1,18 @@
 import axios from "axios";
 
-export const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const resolveBackendUrl = () => {
+  const configured = (process.env.REACT_APP_BACKEND_URL || "").replace(/\/+$/, "");
+  if (!configured) return "";
+  if (typeof window !== "undefined") {
+    const isLocalBackend = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configured);
+    const isLocalPage = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+    if (isLocalBackend && !isLocalPage) return "";
+  }
+  return configured;
+};
+
+export const BACKEND_URL = resolveBackendUrl();
+export const API = `${BACKEND_URL}/api`;
 export const pub = axios.create({ baseURL: `${API}/public` });
 
 let settingsPromise = null;
@@ -8,7 +20,7 @@ export const getPublicSettings = (fresh = false) => {
   if (!settingsPromise || fresh) settingsPromise = pub.get("/settings").then((r) => r.data).catch(() => ({}));
   return settingsPromise;
 };
-export const assetUrl = (path) => (path ? `${process.env.REACT_APP_BACKEND_URL}${path}` : null);
+export const assetUrl = (path) => (path ? `${BACKEND_URL}${path}` : null);
 
 export const formatIDR = (n) =>
   n == null ? "Hubungi Kami" : `Rp ${Number(n).toLocaleString("id-ID")}`;

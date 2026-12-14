@@ -1,0 +1,36 @@
+npm notice run frontend@0.1.0 start
+npm notice run craco start
+[emergent-overlay] not loaded — overlay disabled: Cannot find module '@emergentbase/overlay/craco'
+Require stack:
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/craco.config.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/cosmiconfig/dist/loaders.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/cosmiconfig/dist/ExplorerBase.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/cosmiconfig/dist/Explorer.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/cosmiconfig/dist/index.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/@craco/craco/dist/lib/config.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/@craco/craco/dist/scripts/start.js
+[visual-edits] @emergentbase/visual-edits not installed — visual editing disabled.
+[emergent-overlay] not loaded — overlay disabled: Cannot find module '@emergentbase/overlay/craco'
+Require stack:
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/craco.config.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/cosmiconfig/dist/loaders.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/cosmiconfig/dist/ExplorerBase.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/cosmiconfig/dist/Explorer.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/cosmiconfig/dist/index.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/@craco/craco/dist/lib/config.js
+- /home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/@craco/craco/dist/scripts/start.js
+[visual-edits] @emergentbase/visual-edits not installed — visual editing disabled.
+Starting the development server...
+
+Compiled with warnings.
+
+Failed to parse source map from '/home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/@mediapipe/tasks-vision/vision_bundle_mjs.js.map' file: Error: ENOENT: no such file or directory, open '/home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/@mediapipe/tasks-vision/vision_bundle_mjs.js.map'
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+WARNING in ./node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+Module Warning (from ./node_modules/source-map-loader/dist/cjs.js):
+Failed to parse source map from '/home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/@mediapipe/tasks-vision/vision_bundle_mjs.js.map' file: Error: ENOENT: no such file or directory, open '/home/chandra/Documents/ME/PROJECT/WEB/7net/frontend/node_modules/@mediapipe/tasks-vision/vision_bundle_mjs.js.map'
+
+webpack compiled with 1 warning

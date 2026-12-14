@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ClerkProvider } from "@clerk/react";
 import { dark } from "@clerk/ui/themes";
+import { BACKEND_URL } from "@/lib/api";
 
 const appearance = {
   theme: dark,
@@ -18,8 +19,6 @@ const appearance = {
     borderRadius: "10px",
   },
 };
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 export default function ClerkAuthProvider({ children }) {
   const navigate = useNavigate();
