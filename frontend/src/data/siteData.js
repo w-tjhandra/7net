@@ -18,8 +18,8 @@ export const SITE_SETTINGS = {
     logo_chip: true,
   },
   contact: {
-    phone: "[isi nomor telepon]",
-    whatsapp: "", // Contoh format internasional tanpa +: "6281234567890"
+    phone: "0813-9899-2015",
+    whatsapp: "+62 813-9899-2015",
     email: "[isi email resmi]",
     address:
       "Ruko Mutiara City Sidoarjo Kota, Unit/Blok RWU-20, Jl. Banjarbendo, Benda, Banjarbendo, Kec. Sidoarjo, Kabupaten Sidoarjo, Jawa Timur",
