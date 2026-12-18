@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ChevronRight, Search } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import { STATUS_LABEL, errorText, pub } from "@/lib/api";
+import { checkCoverage } from "@/data/siteData";
+import { STATUS_LABEL, errorText } from "@/lib/api";
 import { CoverageMap } from "./CoverageMap";
 import { SectionTitle, StatusPill } from "./bits";
 import { WaitlistDialog } from "./WaitlistDialog";
@@ -49,11 +50,11 @@ const Checker = ({ onWaitlist }) => {
   const [q, setQ] = useState("");
   const [res, setRes] = useState(null);
   const [err, setErr] = useState("");
-  const check = async (e) => {
+  const check = (e) => {
     e.preventDefault();
     setErr("");
     try {
-      setRes((await pub.get("/coverage/check", { params: { q } })).data);
+      setRes(checkCoverage(q));
     } catch (ex) {
       setErr(errorText(ex, "Masukkan minimal 2 huruf nama kota/kecamatan."));
     }

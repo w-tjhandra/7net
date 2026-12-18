@@ -1,0 +1,14 @@
+backend/
+tests/
+test_reports/
+memory/
+compose.mongodb.yml
+MIGRATION_POSTGRES.md
+test_result.md
+design_guidelines.json
+run.sh
+stop.sh
+*.log
+*.pid
+frontend/node_modules/
+frontend/build/

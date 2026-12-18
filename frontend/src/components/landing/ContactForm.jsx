@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Send } from "lucide-react";
+import { ExternalLink, Send } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import { Turnstile } from "@/components/Turnstile";
-import { errorText, pub } from "@/lib/api";
+import { errorText, submitStaticForm } from "@/lib/api";
 
 const field = "w-full rounded-lg bg-[#0B0420]/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-[#9b8cbf] focus:border-[#00E5D4] transition-colors";
 const PHONE_RE = /^(\+62|62|0)8[1-9][0-9]{6,11}$/;
@@ -20,34 +19,64 @@ export const ContactForm = () => {
   const { packages, selected, settings } = useSite();
   const legalName = settings?.company?.legal_name || "PT ELESDELA WAHYU CYBERTECH";
   const [f, setF] = useState(EMPTY);
-  const [token, setToken] = useState(null);
-  const [tsKey, setTsKey] = useState(0);
   const [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(false);
+
   useEffect(() => {
     if (selected.v) setF((p) => ({ ...p, service: selected.v }));
   }, [selected]);
+
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!PHONE_RE.test(f.phone.replace(/[\s\-()]/g, ""))) return setStatus({ ok: false, text: "Format nomor HP belum benar (contoh: 0812xxxxxxx)." });
-    if (!token) return setStatus({ ok: false, text: "Selesaikan verifikasi anti-spam dulu ya." });
+    if (f.website) {
+      setStatus({ ok: true, text: "Pesan berhasil dikirim! Tim kami akan segera menghubungi Anda." });
+      setF(EMPTY);
+      return;
+    }
+    if (!PHONE_RE.test(f.phone.replace(/[\s\-()]/g, ""))) {
+      return setStatus({ ok: false, text: "Format nomor HP belum benar (contoh: 0812xxxxxxx)." });
+    }
     const [service_interest, package_name] = f.service.split("|");
+    const serviceLabel = package_name
+      ? `${service_interest} (${package_name})`
+      : service_interest || "Informasi Umum";
+
     setBusy(true);
     try {
-      const r = await pub.post("/leads", {
-        name: f.name, phone: f.phone, email: f.email, service_interest, package_name: package_name || null,
-        address: f.address, message: f.message, consent: f.consent, website: f.website, turnstile_token: token,
+      const r = await submitStaticForm({
+        kind: "lead",
+        contact: settings?.contact,
+        payload: {
+          name: f.name,
+          phone: f.phone,
+          email: f.email,
+          service_interest,
+          package_name: package_name || null,
+          address: f.address,
+          message: f.message,
+          consent: f.consent,
+        },
+        summaryLines: [
+          "Halo Seven.net, saya ingin mengajukan permintaan layanan:",
+          `Nama: ${f.name}`,
+          `Telepon: ${f.phone}`,
+          `Email: ${f.email}`,
+          `Layanan: ${serviceLabel}`,
+          f.address ? `Alamat Instalasi: ${f.address}` : null,
+          f.message ? `Pesan: ${f.message}` : null,
+        ],
       });
-      setStatus({ ok: true, text: r.data.message });
+      setStatus({ ok: true, text: r.message, url: r.url, mode: r.mode });
+      if (r.mode === "whatsapp" && r.url) {
+        window.open(r.url, "_blank", "noopener,noreferrer");
+      }
       setF(EMPTY);
     } catch (ex) {
       setStatus({ ok: false, text: errorText(ex, "Data belum valid, cek lagi ya.") });
     } finally {
       setBusy(false);
-      setToken(null);
-      setTsKey((k) => k + 1);
     }
   };
 
@@ -77,9 +106,21 @@ export const ContactForm = () => {
         <input type="checkbox" required checked={f.consent} onChange={set("consent")} className="mt-1 accent-[#FF2E93]" data-testid="contact-consent-checkbox" />
         <span>Saya menyetujui pengumpulan dan pemrosesan data pribadi saya oleh {legalName} sesuai <Link to="/kebijakan-privasi" target="_blank" className="text-[#00E5D4] underline" data-testid="contact-privacy-link">Kebijakan Privasi</Link>.</span>
       </label>
-      <Turnstile key={tsKey} onToken={setToken} testId="contact-turnstile" />
       {status && (
-        <p role="status" className={`text-sm ${status.ok ? "text-[#00E5D4]" : "text-[#FFA8B6]"}`} data-testid={status.ok ? "contact-success-message" : "contact-error-message"}>{status.text}</p>
+        <div role="status" className="space-y-2">
+          <p className={`text-sm ${status.ok ? "text-[#00E5D4]" : "text-[#FFA8B6]"}`} data-testid={status.ok ? "contact-success-message" : "contact-error-message"}>{status.text}</p>
+          {status.ok && status.url && (
+            <a
+              href={status.url}
+              target={status.mode === "whatsapp" ? "_blank" : undefined}
+              rel={status.mode === "whatsapp" ? "noopener noreferrer" : undefined}
+              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] text-[#0B0420] px-5 py-2 font-hud text-xs hover:brightness-110"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              {status.mode === "whatsapp" ? "BUKA WHATSAPP" : "KIRIM VIA EMAIL"}
+            </a>
+          )}
+        </div>
       )}
       <button type="submit" disabled={busy} className="btn-sunset rounded-full px-8 py-3.5 font-hud text-xs inline-flex items-center gap-2 disabled:opacity-50" data-testid="contact-submit-button">
         <Send className="h-4 w-4" /> {busy ? "MENGIRIM..." : "KIRIM PESAN"}
@@ -87,4 +128,3 @@ export const ContactForm = () => {
     </form>
   );
 };
-
